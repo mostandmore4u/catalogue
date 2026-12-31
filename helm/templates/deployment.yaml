@@ -9,8 +9,7 @@ metadata:
     project: roboshop
     tier: backend
     component: catalogue
-spec:
-  replicas: 1
+spec: # In session 73 replicas: 1 is removed to resolve conflict of replicaset and helm
   selector:
     matchLabels:
       project: roboshop
@@ -25,15 +24,15 @@ spec:
         component: catalogue
     spec:
       containers:
-      - name: catalogue
-        image: "{{ .Values.deployment.imageRepo }}:{{ .Values.deployment.imageVersion }}"
-        resources:
-          requests:
-            cpu: "100m"
-            memory: "128Mi"
-          limits:
-            cpu: "100m"
-            memory: "128Mi"
-        envFrom:
-        - configMapRef:
-            name: catalogue
+        - name: catalogue
+          image: "{{ .Values.deployment.imageRepo }}:{{ .Values.deployment.imageVersion }}"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+          envFrom:
+            - configMapRef:
+                name: catalogue
